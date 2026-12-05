@@ -37,12 +37,15 @@ polypropylene hollow-fibre contactor. It uses the `speciesPartitionFluid` unit c
 | CFD species mass balance | ≤ 1.5 × 10⁻⁴ |
 | Length scaling at constant residence time (S1, S2) | ≤ 0.5 % |
 
-## Headline results (module contact)
+## Headline results
 
-- **Wine in the lumen** dominates the cost–retention Pareto front: 6 of its 7 points are lumen-side.
-- **Strip strategy matters most.** An aroma-locked loop (pre-loaded with the wine's aroma, water activity matched, ethanol held at a set-point) keeps 14–17 points more esters than a water-strip tank.
-- **Aroma is lost in the regenerator, not the membrane.** Running the loop at 2–5 % v/v ethanol, with a regenerator whose aroma/ethanol leak is ≤ 0.05–0.1, keeps 90–92 % of esters.
-- **Best point (DL07:** lumen, τ 5 s, R 2, 30 °C, φ 0.55, loop at 2 %**):** 90 % esters and 10.5 m²·h/hL. Membrane and pumping cost $0.18/hL; the estimated regeneration heat is about $1.1/hL.
+The DoE was evaluated first with a module scenario calibrated on ethanol alone (Unizar). The cross-check below replaces that calibration with membrane ×2.6 and shell film ×0.69, fitted to aroma data. The numbers below use the corrected model.
+
+- **Strip strategy matters most.** A water tank keeps 58 % of esters at 13.5 → 8.5 % v/v. An aroma-locked loop keeps 77 % at a 0.5 % set-point and 89–91 % at 3–5 % (leak 0.05). Pre-loading the loop at end-of-batch equilibrium gives 92 %.
+- **Aroma is lost in the regenerator, not the membrane.** Keeping ≥ 90 % of esters needs leak ≤ 0.02 at a 2–3 % set-point, or ≤ 0.1 at 5 %.
+- **Cost at DL07 with a 3 % loop:** $0.32/hL for membrane and pumping plus about $0.72/hL estimated regeneration heat. The membrane needs 19–38 m²·h per hL, depending on temperature.
+- **Wine side:** ≤ 1 point difference in a well-distributed cross-flow module. Wine in the lumen wins only with a parallel-flow shell like the one used for the Unizar calibration.
+- **Temperature:** the model overstates its effect (see the cross-check), so plan on 20–25 °C.
 - **Argon in place of air** in the pores changes the membrane D_eff by 0.9 %, which has no effect on transfer.
 
 ## Cross-check against published experiments (`./Alllit`)
@@ -63,6 +66,6 @@ With the literature-validated module factors (`lit_run10.py`), the aroma-locked 
 
 ## Limitations
 
-- η is extrapolated above Re_s 1.6. Halving it raises the cost at DL07 by 29 % but does not change the design ranking.
+- The module factors come from Liqui-Cel X50 data (Diban 2008). Other membranes and module designs need one ethanol-plus-aroma run each to recalibrate.
 - The regenerator is modelled as an ideal set-point controller with a single aroma leak number.
 - Not modelled: thermal effects, pore wetting, fouling, and wine chemistry at 30 °C.
