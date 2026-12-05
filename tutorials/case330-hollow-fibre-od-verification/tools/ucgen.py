@@ -329,7 +329,7 @@ def write_case(sp):
     for r in regions:
         if r != "membrane":
             allrun += ("foamPostProcess -region {0} -func writeCellCentres -time 0 > log.cc0.{0} 2>&1\n"
-                       "python3 ${MSRF_TOOLS:-$HOME/work/tools}/setflow.py . {0} > log.setflow.{0} 2>&1 || exit 1\n").format(r)
+                       "python3 ${{MSRF_TOOLS:-$HOME/work/tools}}/setflow.py . {0} > log.setflow.{0} 2>&1 || exit 1\n").format(r)
     allrun += ("runApplication foamMultiRun\n"
                "for r in {}; do foamPostProcess -region $r -func writeCellCentres -latestTime > log.cc.$r 2>&1; "
                "foamPostProcess -region $r -func writeCellVolumes -latestTime > log.cv.$r 2>&1; done\n").format(" ".join(regions))
