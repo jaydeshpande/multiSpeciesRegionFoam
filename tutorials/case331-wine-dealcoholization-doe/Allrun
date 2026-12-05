@@ -1,0 +1,13 @@
+#!/bin/bash
+# Full campaign: build the 52 DoE unit-cell specs, run them with the case330 tools,
+# extract the per-pass transfer and post-process. Needs OpenFOAM-13 + speciesPartitionFluid.
+# Usage: ./Allrun [nproc]
+cd "${0%/*}" || exit 1
+NP=${1:-4}
+TOOLS=../case330-hollow-fibre-od-verification/tools
+mkdir -p specs runs
+python3 process_model/doe.py specs
+bash $TOOLS/run_cases.sh specs runs "$NP" | tee log.campaign
+python3 $TOOLS/extract.py runs > data/doe_extract.json
+cp specs/doe_table.json data/doe_table.json
+./Allpost

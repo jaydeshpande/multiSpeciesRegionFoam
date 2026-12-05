@@ -1,0 +1,10 @@
+#!/bin/bash
+# Post-process the dealcoholization DoE from the CFD extracts in data/ (no OpenFOAM needed).
+# Writes results/*.json and prints the headline comparisons.
+cd "${0%/*}" || exit 1
+P=process_model; D=data; R=results
+python3 $P/doe_eval.py $D/doe_extract.json $D/doe_table.json $R/doe_eval.json
+python3 $P/analysis.py $D/doe_extract.json $R/doe_eval.json $R/analysis.json
+python3 $P/analysis2.py $D/doe_extract.json $R/analysis2.json
+python3 $P/argon.py $D/doe_extract.json $R/argon.json
+python3 $P/mesh_conf.py $D/doe_extract.json $D/mesh_extract.json $D/conf_extract.json $D/conf_table.json $R/doe_eval.json $R/mesh_conf.json
