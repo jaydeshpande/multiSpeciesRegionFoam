@@ -78,7 +78,6 @@ void Foam::solvers::speciesFluid::thermophysicalPredictor()
         kappa_ / (rho_ * Cp_)
     );
 
-    volScalarField& C = species_.C();
 
     while (pimple.correctNonOrthogonal())
     {
@@ -101,26 +100,35 @@ void Foam::solvers::speciesFluid::thermophysicalPredictor()
 
         // 3. Species equation
         //    ∂C/∂t + div(phi,C) = laplacian(D,C) - trap.sink() + source
-        fvScalarMatrix CEqn
-        (
-            fvm::ddt(C)
-          + fvm::div(phi_, C)
-          - fvm::laplacian(species_.D(), C)
-         ==
-          - species_.trap().sink()
-        );
+        for (label speciesi = 0; speciesi < species_.size(); speciesi++)
+        {
+            speciesModel& sp = species_[speciesi];
+            volScalarField& C = sp.C();
 
-        CEqn.source() +=
-            static_cast<const scalarField&>(mesh_.V())
-            * species_.source().value();
+            fvScalarMatrix CEqn
+            (
+                fvm::ddt(C)
+              + fvm::div(phi_, C)
+              - fvm::laplacian(sp.D(), C)
+             ==
+              - sp.trap().sink()
+            );
 
-        CEqn.relax();
-        fvConstraints().constrain(CEqn);
-        CEqn.solve();
-        fvConstraints().constrain(C);
+            CEqn.source() +=
+                static_cast<const scalarField&>(mesh_.V())
+                * sp.source().value();
+
+            CEqn.relax();
+            fvConstraints().constrain(CEqn);
+            CEqn.solve();
+            fvConstraints().constrain(C);
+        }
     }
 
-    species_.trap().update(C, T_);
+    for (label speciesi = 0; speciesi < species_.size(); speciesi++)
+    {
+        species_[speciesi].trap().update(species_[speciesi].C(), T_);
+    }
 }
 
 

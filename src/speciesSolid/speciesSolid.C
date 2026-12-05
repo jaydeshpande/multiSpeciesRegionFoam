@@ -51,7 +51,6 @@ void Foam::solvers::speciesSolid::thermophysicalPredictor()
     const volScalarField& rho = thermo_.rho();
 
     // --- Species field ---
-    volScalarField& C = species_.C();
 
     while (pimple.correctNonOrthogonal())
     {
@@ -88,38 +87,47 @@ void Foam::solvers::speciesSolid::thermophysicalPredictor()
         // The convection term is included only when a velocity field U is
         // registered on the mesh (fluid regions in the counterflow HX case).
         // Solid regions carry no U field and remain pure-diffusion.
-        fvScalarMatrix CEqn
-        (
-            fvm::ddt(C)
-          - fvm::laplacian(species_.D(), C)
-         ==
-          - species_.trap().sink()
-        );
-
-        if (mesh_.foundObject<volVectorField>("U"))
+        for (label speciesi = 0; speciesi < species_.size(); speciesi++)
         {
-            const volVectorField& U =
-                mesh_.lookupObject<volVectorField>("U");
-            CEqn += fvm::div(fvc::flux(U), C);
+            speciesModel& sp = species_[speciesi];
+            volScalarField& C = sp.C();
+
+            fvScalarMatrix CEqn
+            (
+                fvm::ddt(C)
+              - fvm::laplacian(sp.D(), C)
+             ==
+              - sp.trap().sink()
+            );
+
+            if (mesh_.foundObject<volVectorField>("U"))
+            {
+                const volVectorField& U =
+                    mesh_.lookupObject<volVectorField>("U");
+                CEqn += fvm::div(fvc::flux(U), C);
+            }
+
+            // Add uniform volumetric source [mol/m³/s] * V [m³] → [mol/s per cell].
+            // DimensionedField<scalar,volMesh> inherits from Field<scalar>, so the
+            // static_cast gives us the underlying scalarField without using the
+            // private OldTimeField::field() accessor.
+            CEqn.source() +=
+                static_cast<const scalarField&>(mesh_.V())
+                * sp.source().value();
+
+            CEqn.relax();
+            fvConstraints().constrain(CEqn);
+            CEqn.solve();
+            fvConstraints().constrain(C);
         }
-
-        // Add uniform volumetric source [mol/m³/s] * V [m³] → [mol/s per cell].
-        // DimensionedField<scalar,volMesh> inherits from Field<scalar>, so the
-        // static_cast gives us the underlying scalarField without using the
-        // private OldTimeField::field() accessor.
-        CEqn.source() +=
-            static_cast<const scalarField&>(mesh_.V())
-            * species_.source().value();
-
-        CEqn.relax();
-        fvConstraints().constrain(CEqn);
-        CEqn.solve();
-        fvConstraints().constrain(C);
     }
 
     // 4. Advance trapping ODEs once per PIMPLE outer corrector
     //    using the converged mobile concentration and temperature
-    species_.trap().update(C, T_);
+    for (label speciesi = 0; speciesi < species_.size(); speciesi++)
+    {
+        species_[speciesi].trap().update(species_[speciesi].C(), T_);
+    }
 }
 
 

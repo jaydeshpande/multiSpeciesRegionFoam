@@ -7,6 +7,7 @@ EXE_INC = \
     -I../speciesTransport/trappingModel/noTrapping \
     -I../speciesTransport/trappingModel/McNabbFoster \
     -I../speciesTransport/speciesModel \
+    -I../speciesTransport/multiSpeciesModel \
     -I$(LIB_SRC)/physicalProperties/lnInclude \
     -I$(LIB_SRC)/thermophysicalModels/basic/lnInclude \
     -I$(LIB_SRC)/MomentumTransportModels/momentumTransportModels/lnInclude \

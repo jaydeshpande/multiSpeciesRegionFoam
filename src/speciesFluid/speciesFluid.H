@@ -42,7 +42,7 @@ SourceFiles
 #define speciesFluid_H
 
 #include "incompressibleFluid.H"
-#include "speciesModel.H"
+#include "multiSpeciesModel.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -73,7 +73,7 @@ class speciesFluid
 
     // Species transport
 
-        speciesModel species_;
+        multiSpeciesModel species_;
 
 
 public:

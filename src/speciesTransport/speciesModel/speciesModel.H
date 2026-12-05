@@ -76,8 +76,10 @@ class speciesModel
         //  (for Arrhenius evaluation)
         const volScalarField& T_;
 
-        //- Properties dictionary
-        IOdictionary properties_;
+        //- Coefficients dictionary of this species (a copy). In multi-species
+        //  mode this is the species' sub-dictionary of speciesProperties;
+        //  in single-species mode it is the whole speciesProperties.
+        dictionary properties_;
 
         //- Name of the species (e.g. "T2")
         word name_;
@@ -111,11 +113,14 @@ public:
 
     // Constructors
 
-        //- Construct from a mesh and a reference temperature field
+        //- Construct from mesh, temperature, species (field) name and the
+        //  coefficients dictionary of that species
         speciesModel
         (
             const fvMesh& mesh,
-            const volScalarField& T
+            const volScalarField& T,
+            const word& name,
+            const dictionary& dict
         );
 
         //- Disallow copy

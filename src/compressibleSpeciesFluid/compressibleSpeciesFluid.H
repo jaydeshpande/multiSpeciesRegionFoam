@@ -83,7 +83,7 @@ SourceFiles
 #define compressibleSpeciesFluid_H
 
 #include "fluid.H"
-#include "speciesModel.H"
+#include "multiSpeciesModel.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -102,7 +102,7 @@ class compressibleSpeciesFluid
 {
     // Species transport
 
-        speciesModel species_;
+        multiSpeciesModel species_;
 
 
 public:
