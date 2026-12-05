@@ -1,12 +1,12 @@
 {
  "model_fit34": {
   "1": {
-   "drop": 1.0518610283775587,
+   "drop": 1.2112937886692023,
    "loss": {
-    "isoamyl acetate": 0.2694338739615929,
-    "ethyl hexanoate": 0.244721767201716,
-    "ethyl octanoate": 0.21727541253920735,
-    "ethyl decanoate": 0.21604411178390437
+    "isoamyl acetate": 0.2694191566834985,
+    "ethyl hexanoate": 0.24554587253378424,
+    "ethyl octanoate": 0.2186335773201672,
+    "ethyl decanoate": 0.21644224581621363
    },
    "meas": {
     "wine": "Xarelo",
@@ -25,10 +25,10 @@
    }
   },
   "2": {
-   "drop": 2.5638674783250064,
+   "drop": 2.810617160142721,
    "loss": {
-    "isoamyl acetate": 0.2599731295237909,
-    "ethyl hexanoate": 0.24034645272552735
+    "isoamyl acetate": 0.2651768858750041,
+    "ethyl hexanoate": 0.24711690743391757
    },
    "meas": {
     "wine": "Garnacha",
@@ -45,10 +45,10 @@
    }
   },
   "3": {
-   "drop": 2.4914895324710145,
+   "drop": 2.73124882774316,
    "loss": {
-    "isoamyl alcohol": 0.22156949801661496,
-    "ethyl hexanoate": 0.2468001027848492
+    "isoamyl alcohol": 0.23676652081023875,
+    "ethyl hexanoate": 0.25346514829501043
    },
    "meas": {
     "wine": "Tempranillo",
@@ -67,12 +67,12 @@
  },
  "model_fit3": {
   "1": {
-   "drop": 1.0500961361976024,
+   "drop": 1.238628274135218,
    "loss": {
-    "isoamyl acetate": 0.2489612411303962,
-    "ethyl hexanoate": 0.22631600909538285,
-    "ethyl octanoate": 0.20060863412370178,
-    "ethyl decanoate": 0.19779267674474288
+    "isoamyl acetate": 0.24850533573983535,
+    "ethyl hexanoate": 0.22676967081570942,
+    "ethyl octanoate": 0.20163618904070713,
+    "ethyl decanoate": 0.19778042075889868
    },
    "meas": {
     "wine": "Xarelo",
@@ -91,10 +91,10 @@
    }
   },
   "2": {
-   "drop": 2.560429732535125,
+   "drop": 2.8494418903312635,
    "loss": {
-    "isoamyl acetate": 0.25706685400385676,
-    "ethyl hexanoate": 0.23716640198080152
+    "isoamyl acetate": 0.26282458332717007,
+    "ethyl hexanoate": 0.24468897956865132
    },
    "meas": {
     "wine": "Garnacha",
@@ -111,10 +111,10 @@
    }
   },
   "3": {
-   "drop": 2.488277119050977,
+   "drop": 2.7690959110658024,
    "loss": {
-    "isoamyl alcohol": 0.2187376317761066,
-    "ethyl hexanoate": 0.2437867884226469
+    "isoamyl alcohol": 0.23614376416336758,
+    "ethyl hexanoate": 0.25120909740281927
    },
    "meas": {
     "wine": "Tempranillo",

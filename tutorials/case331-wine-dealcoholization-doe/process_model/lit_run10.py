@@ -3,6 +3,7 @@ _HERE=_os.path.dirname(_os.path.abspath(__file__))
 RES=_os.path.join(_HERE,'..','results','')
 DAT=_os.path.join(_HERE,'..','data','')
 import json, numpy as np
+_P=__import__("json").load(open(RES+"lit_D08_fit2.json"))["model_fit34"]
 import odcfd, rom, doe_eval as de
 from analysis import strat_B
 ex=json.load(open(DAT+'doe_extract.json')); prior=de.load_prior()
@@ -11,7 +12,7 @@ for k in ("DL07","DS07","DL24","DS24","DL16"):
     v=ex[k]; d=dict(odcfd.DEFAULT); d.update(v["design"])
     lev=[d["abv0"],0.5*(d["abv0"]+d["abv_target"]),d["abv_target"]]
     Tc=odcfd.transfer({"fo":v["fo"]},{"design":v["design"]}); anc=de.anchors(d,Tc,prior)
-    T=rom.transfer_table(d,lev,[0.0,5.0],eta_s=0.693,anchor=anc,mm=2.62)
+    T=rom.transfer_table(d,lev,[0.0,5.0],eta_s=_P["eta"],anchor=anc,mm=_P["mm"])
     A=de.responses(v["design"],T,"A"); B=de.responses(v["design"],T,"B")
     m={}
     for sp in (0.5,1,2,3,5):

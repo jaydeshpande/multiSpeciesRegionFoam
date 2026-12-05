@@ -39,11 +39,11 @@ polypropylene hollow-fibre contactor. It uses the `speciesPartitionFluid` unit c
 
 ## Headline results
 
-The DoE was evaluated first with a module scenario calibrated on ethanol alone (Unizar). The cross-check below replaces that calibration with membrane ×2.6 and shell film ×0.69, fitted to aroma data. The numbers below use the corrected model.
+The DoE was evaluated first with a module scenario calibrated on ethanol alone (Unizar). The cross-check below replaces that calibration with membrane ×2.2 and shell film ×0.62, fitted to aroma data. The numbers below use the corrected model.
 
-- **Strip strategy matters most.** A water tank keeps 58 % of esters at 13.5 → 8.5 % v/v. An aroma-locked loop keeps 77 % at a 0.5 % set-point and 89–91 % at 3–5 % (leak 0.05). Pre-loading the loop at end-of-batch equilibrium gives 92 %.
+- **Strip strategy matters most.** A water tank keeps 58 % of esters at 13.5 → 8.5 % v/v. An aroma-locked loop keeps 78 % at a 0.5 % set-point and 90–91 % at 3–5 % (leak 0.05). Pre-loading the loop at end-of-batch equilibrium gives 92 %.
 - **Aroma is lost in the regenerator, not the membrane.** Keeping ≥ 90 % of esters needs leak ≤ 0.02 at a 2–3 % set-point, or ≤ 0.1 at 5 %.
-- **Cost at DL07 with a 3 % loop:** $0.32/hL for membrane and pumping plus about $0.72/hL estimated regeneration heat. The membrane needs 19–38 m²·h per hL, depending on temperature.
+- **Cost at DL07 with a 3 % loop:** $0.27/hL for membrane and pumping plus about $0.72/hL estimated regeneration heat. The membrane needs 16–32 m²·h per hL, depending on temperature.
 - **Wine side:** ≤ 1 point difference in a well-distributed cross-flow module. Wine in the lumen wins only with a parallel-flow shell like the one used for the Unizar calibration.
 - **Temperature:** the model overstates its effect (see the cross-check), so plan on 20–25 °C.
 - **Argon in place of air** in the pores changes the membrane D_eff by 0.9 %, which has no effect on transfer.
@@ -56,13 +56,30 @@ The DoE was evaluated first with a module scenario calibrated on ethanol alone (
 |---|---|---|
 | Diban 2008 (Liqui-Cel 2.5×8) | partition coefficients (PRV, 25 °C) | esters ×0.9–1.7 of measured; ethanol exact; linalool ×3–10 too volatile; 2-phenylethanol ×0.1–0.2 |
 | Diban 2008 | shortfall vs. ideal contact, fitted to ethanol alone (shell film ×0.054) | aroma loss under-predicted 2–3× (10–16 % vs. 24–58 %) |
-| Diban 2008 | two factors (membrane ×2.6, shell film ×0.69) fitted to Exp. 3–4 | aroma losses MAE 7–9 points; Exp. 5 ethanol 5.4 vs. 5.0 % v/v |
+| Diban 2008 | two factors (membrane ×2.2, shell film ×0.62) fitted to Exp. 3–4, using the Fig. 5 ethanol drops | aroma losses MAE 7–9 points; Exp. 5 ethanol 6.0 vs. 5.3 % v/v |
 | Diban 2013 (4×28, 19.3 m², real wine) | prediction with the Diban 2008 factors | aroma losses within 0–13 points; ethanol under-predicted at 15 °C |
-| Liguori 2013 (0.5×1) | ethanol flux at 20 °C | 0.93–1.13× measured (laminar strip) |
+| Liguori 2013 (0.5×1) | ethanol flux at 20 °C | 1.08–1.32× measured (laminar strip) |
 | Liguori 2013, Varavuth 2009 | temperature effect | model over-predicts (×2.1 vs. ×1.1–1.3 for 20→35 °C) |
 | Corona 2019 (1.7×5.5) | aroma losses vs. closed-strip equilibrium bound | measured 58–94 % exceed the 19–27 % bound: sorption or tank losses |
 
-With the literature-validated module factors (`lit_run10.py`), the aroma-locked loop at a 3 % set-point with leak 0.05 keeps 89 % of esters (92 % pre-loaded), against 58 % for a water tank. Wine side matters ≤ 1 point.
+With the literature-validated module factors (`lit_run10.py`), the aroma-locked loop at a 3 % set-point with leak 0.05 keeps 90 % of esters (92 % pre-loaded), against 58 % for a water tank. Wine side matters ≤ 1 point.
+
+### Diban et al. in detail (`diban.py`, `diban_m2m*.py`, `diban_m2e.py`)
+
+`diban.py` holds the tabulated data and series digitised from the figures of Diban 2008 (Fig. 5, 6) and Diban 2013 (Fig. 3, 4, 7). It also re-implements the Diban 2013 model from its published equations.
+
+- **Model to model:**
+  - The re-implementation reproduces the paper's ethanol resistance (3.7–4.1e5 vs. 3.4–3.7e5 s/m) and its resistance split.
+  - The paper's own tank simulations are recovered only with the membrane coefficient ×0.20 (within ±0.3 % v/v over 4 runs). The simulations and the stated parameters therefore differ by about 5×.
+  - The simulated aroma plateaus follow the 2008 partition coefficients, not the 2013 Table 5 values.
+  - This model and Diban's agree on the industrial scenario (Fig. 7) within 0.6 % v/v ethanol and 4 points aroma loss.
+- **Model to experiment (factors fitted on 2008 Exp. 3–4 only):**
+  - D13 industrial aroma losses: MAE 5.1 points.
+  - D08 real Merlot: MAE 10.6 points.
+  - D08 low-flow Exp. 5: over-predicts ester losses by 10–30 points.
+  - Ethyl octanoate is under-predicted by 25–38 points in every 2008 run (sorption).
+  - D13 ethanol: strip-side RMSE 0.13–0.56 % v/v with ethanol volatility held at 25 °C, as Diban did, against 1.66–1.75 % v/v with thermodynamic temperature dependence.
+- **Data checks:** in D13 only 79–86 % of the ethanol removed from the wine reaches the strip tank, and D08 aroma mass balances close only to 0.59–1.27.
 
 ## Limitations
 

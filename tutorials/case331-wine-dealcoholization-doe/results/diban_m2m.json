@@ -1,0 +1,96 @@
+{
+ "table5": {
+  "1": {
+   "wine": {
+    "isoamyl acetate": 5.76884588203108,
+    "ethyl hexanoate": 0.716135904771287,
+    "ethyl octanoate": 0.6539653409082326,
+    "ethyl decanoate": 0.18462985115742425,
+    "ethanol": 7.871296802001144
+   },
+   "strip": {
+    "isoamyl acetate": 2.3717311769533738,
+    "ethyl hexanoate": 0.3507961428430675,
+    "ethyl octanoate": 0.30905198863765104,
+    "ethyl decanoate": 0.5330552232638631,
+    "ethanol": 5.443054796998261
+   }
+  },
+  "2": {
+   "wine": {
+    "isoamyl acetate": 0.21445411110227944,
+    "ethyl hexanoate": 0.11647432292723825,
+    "ethanol": 9.524760268947457
+   },
+   "strip": {
+    "isoamyl acetate": 0.0761697619236869,
+    "ethyl hexanoate": 0.04398359372734664,
+    "ethanol": 9.375513709398275
+   }
+  },
+  "3": {
+   "wine": {
+    "isoamyl alcohol": 84.6137571226496,
+    "ethyl hexanoate": 0.2125296061902007,
+    "ethanol": 9.101617627842506
+   },
+   "strip": {
+    "isoamyl alcohol": 41.43480616575074,
+    "ethyl hexanoate": 0.0802937010209986,
+    "ethanol": 8.996533654623192
+   }
+  },
+  "fig7": {
+   "ethanol": 10.320042060604175,
+   "isoamyl acetate": 0.21447761486068864,
+   "ethyl hexanoate": 0.11907673637984113
+  }
+ },
+ "d08": {
+  "1": {
+   "wine": {
+    "isoamyl acetate": 5.293619982015998,
+    "ethyl hexanoate": 0.6563328496872639,
+    "ethyl octanoate": 0.6542758683764445,
+    "ethyl decanoate": 0.18462985115742425,
+    "ethanol": 7.871296802001144
+   },
+   "strip": {
+    "isoamyl acetate": 3.0845700269760004,
+    "ethyl hexanoate": 0.4405007254691048,
+    "ethyl octanoate": 0.3085861974353321,
+    "ethyl decanoate": 0.5330552232638631,
+    "ethanol": 5.443054796998261
+   }
+  },
+  "2": {
+   "wine": {
+    "isoamyl acetate": 0.1935730880610505,
+    "ethyl hexanoate": 0.10237567726052008,
+    "ethanol": 9.524760268947457
+   },
+   "strip": {
+    "isoamyl acetate": 0.12091481129774881,
+    "ethyl hexanoate": 0.07419497729888545,
+    "ethanol": 9.375513709398275
+   }
+  },
+  "3": {
+   "wine": {
+    "isoamyl alcohol": 85.75144641628046,
+    "ethyl hexanoate": 0.18678762222688775,
+    "ethanol": 9.101617627842506
+   },
+   "strip": {
+    "isoamyl alcohol": 38.996900536542206,
+    "ethyl hexanoate": 0.13545509522809715,
+    "ethanol": 8.996533654623192
+   }
+  },
+  "fig7": {
+   "ethanol": 10.320042060604175,
+   "isoamyl acetate": 0.1933201651225529,
+   "ethyl hexanoate": 0.10450014908591579
+  }
+ }
+}
