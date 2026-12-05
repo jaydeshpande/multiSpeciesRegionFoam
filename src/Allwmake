@@ -10,4 +10,5 @@ wmake speciesTransport
 wmake speciesCoupling
 wmake speciesSolid
 wmake speciesFluid
+wmake speciesPartitionFluid
 wmake speciesPost

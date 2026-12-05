@@ -1,0 +1,10 @@
+#!/bin/bash
+# Verification campaign for hollow-fibre membrane-contactor unit cells.
+# Usage: ./Allrun [levels] [nproc]   e.g. ./Allrun cm 4   (add f for the fine level)
+cd "${0%/*}" || exit 1
+LV=${1:-cm}; NP=${2:-4}
+python3 tools/make_specs.py specs "$LV"
+bash tools/run_cases.sh specs runs "$NP" | tee log.campaign
+python3 tools/verify_compare.py runs V1p_graetz_ V2p_robin_ P3_m vs_partition.json | tee log.verify_partition
+python3 tools/verify_compare.py runs V1_graetz_ V2_robin_ V3c_regions vs_regions.json | tee log.verify_regions
+python3 tools/verify_v4.py runs | tee log.verify_v4
