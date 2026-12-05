@@ -1,0 +1,41 @@
+{
+ "meas": {
+  "isoamyl acetate": 64,
+  "ethyl hexanoate": 77,
+  "ethyl octanoate": 94,
+  "isoamyl alcohol": 58,
+  "2-phenylethanol": 2,
+  "ethyl acetate": 70,
+  "2-phenylethyl acetate": 38
+ },
+ "sim": {
+  "1.0": {
+   "eta": 0.04709454844248839,
+   "abv": 10.022415330768016,
+   "loss": {
+    "isoamyl acetate": 0.2638216063026937,
+    "ethyl hexanoate": 0.24869492927522785,
+    "ethyl octanoate": 0.22966901235373705,
+    "isoamyl alcohol": 0.2439749870261857,
+    "2-phenylethanol": 0.04407756157331344,
+    "ethyl acetate": 0.28211978939628657,
+    "2-phenylethyl acetate": 0.20359746185310834,
+    "linalool": 0.2553833275030011
+   }
+  },
+  "2.29": {
+   "eta": 0.09121627088218957,
+   "abv": 10.797400781324118,
+   "loss": {
+    "isoamyl acetate": 0.2707465117232176,
+    "ethyl hexanoate": 0.25122253474300826,
+    "ethyl octanoate": 0.22870298305277048,
+    "isoamyl alcohol": 0.20675742189409252,
+    "2-phenylethanol": 0.020859739751205586,
+    "ethyl acetate": 0.2823945459935995,
+    "2-phenylethyl acetate": 0.15819379265517086,
+    "linalool": 0.26733819194097097
+   }
+  }
+ }
+}

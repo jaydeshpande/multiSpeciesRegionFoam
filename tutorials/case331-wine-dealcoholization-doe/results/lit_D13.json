@@ -1,0 +1,134 @@
+{
+ "model_fit34": {
+  "1": {
+   "drop": 1.0518610283775587,
+   "loss": {
+    "isoamyl acetate": 0.2694338739615929,
+    "ethyl hexanoate": 0.244721767201716,
+    "ethyl octanoate": 0.21727541253920735,
+    "ethyl decanoate": 0.21604411178390437
+   },
+   "meas": {
+    "wine": "Xarelo",
+    "abv": 11.5,
+    "Q": 0.00016666666666666666,
+    "Vw": 0.075,
+    "Vs": 0.05,
+    "t": 1200,
+    "drop": 1.4,
+    "loss": {
+     "isoamyl acetate": 27,
+     "ethyl hexanoate": 37,
+     "ethyl octanoate": 28,
+     "ethyl decanoate": 24
+    }
+   }
+  },
+  "2": {
+   "drop": 2.5638674783250064,
+   "loss": {
+    "isoamyl acetate": 0.2599731295237909,
+    "ethyl hexanoate": 0.24034645272552735
+   },
+   "meas": {
+    "wine": "Garnacha",
+    "abv": 13.9,
+    "Q": 8.333333333333333e-05,
+    "Vw": 0.075,
+    "Vs": 0.035,
+    "t": 3600,
+    "drop": 4.6,
+    "loss": {
+     "isoamyl acetate": 24,
+     "ethyl hexanoate": 36
+    }
+   }
+  },
+  "3": {
+   "drop": 2.4914895324710145,
+   "loss": {
+    "isoamyl alcohol": 0.22156949801661496,
+    "ethyl hexanoate": 0.2468001027848492
+   },
+   "meas": {
+    "wine": "Tempranillo",
+    "abv": 13.3,
+    "Q": 9.722222222222222e-05,
+    "Vw": 0.075,
+    "Vs": 0.035,
+    "t": 3600,
+    "drop": 4.3,
+    "loss": {
+     "isoamyl alcohol": 21,
+     "ethyl hexanoate": 20
+    }
+   }
+  }
+ },
+ "model_fit3": {
+  "1": {
+   "drop": 1.0500961361976024,
+   "loss": {
+    "isoamyl acetate": 0.2489612411303962,
+    "ethyl hexanoate": 0.22631600909538285,
+    "ethyl octanoate": 0.20060863412370178,
+    "ethyl decanoate": 0.19779267674474288
+   },
+   "meas": {
+    "wine": "Xarelo",
+    "abv": 11.5,
+    "Q": 0.00016666666666666666,
+    "Vw": 0.075,
+    "Vs": 0.05,
+    "t": 1200,
+    "drop": 1.4,
+    "loss": {
+     "isoamyl acetate": 27,
+     "ethyl hexanoate": 37,
+     "ethyl octanoate": 28,
+     "ethyl decanoate": 24
+    }
+   }
+  },
+  "2": {
+   "drop": 2.560429732535125,
+   "loss": {
+    "isoamyl acetate": 0.25706685400385676,
+    "ethyl hexanoate": 0.23716640198080152
+   },
+   "meas": {
+    "wine": "Garnacha",
+    "abv": 13.9,
+    "Q": 8.333333333333333e-05,
+    "Vw": 0.075,
+    "Vs": 0.035,
+    "t": 3600,
+    "drop": 4.6,
+    "loss": {
+     "isoamyl acetate": 24,
+     "ethyl hexanoate": 36
+    }
+   }
+  },
+  "3": {
+   "drop": 2.488277119050977,
+   "loss": {
+    "isoamyl alcohol": 0.2187376317761066,
+    "ethyl hexanoate": 0.2437867884226469
+   },
+   "meas": {
+    "wine": "Tempranillo",
+    "abv": 13.3,
+    "Q": 9.722222222222222e-05,
+    "Vw": 0.075,
+    "Vs": 0.035,
+    "t": 3600,
+    "drop": 4.3,
+    "loss": {
+     "isoamyl alcohol": 21,
+     "ethyl hexanoate": 20
+    }
+   }
+  }
+ }
+}

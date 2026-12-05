@@ -1,0 +1,158 @@
+{
+ "model_fit3": {
+  "eta": 0.4062786258585958,
+  "mm": 2.5576611244313847,
+  "pred": {
+   "3": {
+    "drop": 1.9764677332824807,
+    "ethyl acetate": 0.43918266577265763,
+    "isoamyl acetate": 0.39282449722428425,
+    "isoamyl alcohol": 0.20856268971089365,
+    "ethyl hexanoate": 0.34592719202249345,
+    "ethyl octanoate": 0.287558246308956,
+    "linalool": 0.2757917681751625,
+    "2-phenylethyl acetate": 0.1284922035657714,
+    "2-phenylethanol": 0.014798018373051058
+   },
+   "4": {
+    "drop": 1.9619255339335149,
+    "ethyl acetate": 0.43254988337424694,
+    "isoamyl acetate": 0.3873558857730315,
+    "isoamyl alcohol": 0.21228975120617832,
+    "ethyl hexanoate": 0.34173945937111383,
+    "ethyl octanoate": 0.2858176108732826,
+    "linalool": 0.277725397713494,
+    "2-phenylethyl acetate": 0.1320807093157954,
+    "2-phenylethanol": 0.015376765926520597
+   },
+   "5": {
+    "drop": 5.31018930441051,
+    "ethyl acetate": 0.8185990329625109,
+    "isoamyl acetate": 0.7642268608950176,
+    "isoamyl alcohol": 0.5166960830750809,
+    "ethyl hexanoate": 0.6989407412690868,
+    "ethyl octanoate": 0.6060428670464219,
+    "linalool": 0.6197413382046538,
+    "2-phenylethyl acetate": 0.3515386776512053,
+    "2-phenylethanol": 0.047668405050146134
+   }
+  }
+ },
+ "model_fit34": {
+  "eta": 0.6925389270456902,
+  "mm": 2.6164368197931602,
+  "pred": {
+   "3": {
+    "drop": 1.9983627815818388,
+    "ethyl acetate": 0.49632078711990757,
+    "isoamyl acetate": 0.4564629127973887,
+    "isoamyl alcohol": 0.21914904086564868,
+    "ethyl hexanoate": 0.3983483013320366,
+    "ethyl octanoate": 0.32785683735115967,
+    "linalool": 0.30895813251139714,
+    "2-phenylethyl acetate": 0.13287510884032816,
+    "2-phenylethanol": 0.014544025619859569
+   },
+   "4": {
+    "drop": 1.9831805898529027,
+    "ethyl acetate": 0.4851004493388612,
+    "isoamyl acetate": 0.4458338841518543,
+    "isoamyl alcohol": 0.22274208561375342,
+    "ethyl hexanoate": 0.389977716131813,
+    "ethyl octanoate": 0.3233167428610758,
+    "linalool": 0.30973061615293296,
+    "2-phenylethyl acetate": 0.13649917723154248,
+    "2-phenylethanol": 0.015112848152898262
+   },
+   "5": {
+    "drop": 5.358185210749366,
+    "ethyl acetate": 0.8685848854268583,
+    "isoamyl acetate": 0.827811778202473,
+    "isoamyl alcohol": 0.535999080999891,
+    "ethyl hexanoate": 0.7590944229254634,
+    "ethyl octanoate": 0.6585576615612474,
+    "linalool": 0.6675829576263715,
+    "2-phenylethyl acetate": 0.3615557456594035,
+    "2-phenylethanol": 0.046869820052087174
+   }
+  }
+ },
+ "paper_fit3": {
+  "eta": 0.37901413894486174,
+  "mm": 2.364800367073172,
+  "pred": {
+   "3": {
+    "drop": 2.086099909533188,
+    "ethyl acetate": 0.4192570288574351,
+    "isoamyl acetate": 0.38137179889342887,
+    "isoamyl alcohol": 0.10578526907679009,
+    "ethyl hexanoate": 0.38869759795040604,
+    "ethyl octanoate": 0.316649135346583,
+    "linalool": 0.06645448881565041,
+    "2-phenylethyl acetate": 0.1763836097813123,
+    "2-phenylethanol": 0.061224066183880876
+   },
+   "4": {
+    "drop": 2.068663797500971,
+    "ethyl acetate": 0.4127234114940508,
+    "isoamyl acetate": 0.37633980376152076,
+    "isoamyl alcohol": 0.10985976180844848,
+    "ethyl hexanoate": 0.38514667311769024,
+    "ethyl octanoate": 0.3126296377731459,
+    "linalool": 0.07002017650144077,
+    "2-phenylethyl acetate": 0.17998451740584664,
+    "2-phenylethanol": 0.06422678950470495
+   },
+   "5": {
+    "drop": 5.544788021843067,
+    "ethyl acetate": 0.7977136330844684,
+    "isoamyl acetate": 0.7531758392418736,
+    "isoamyl alcohol": 0.291410367146409,
+    "ethyl hexanoate": 0.7666610775749458,
+    "ethyl octanoate": 0.660760458109507,
+    "linalool": 0.18593303070923095,
+    "2-phenylethyl acetate": 0.45468831573539636,
+    "2-phenylethanol": 0.18088534962652736
+   }
+  }
+ },
+ "paper_fit34": {
+  "eta": 0.6258262204632908,
+  "mm": 2.386484702209753,
+  "pred": {
+   "3": {
+    "drop": 2.1372253756834625,
+    "ethyl acetate": 0.4731583441622387,
+    "isoamyl acetate": 0.4428975252701063,
+    "isoamyl alcohol": 0.10856162674989245,
+    "ethyl hexanoate": 0.4583163871692957,
+    "ethyl octanoate": 0.36812774605372667,
+    "linalool": 0.06794251124761352,
+    "2-phenylethyl acetate": 0.18838056688700144,
+    "2-phenylethanol": 0.06202110588442655
+   },
+   "4": {
+    "drop": 2.118271233096953,
+    "ethyl acetate": 0.46220033241805303,
+    "isoamyl acetate": 0.4330013012585634,
+    "isoamyl alcohol": 0.1127308285417884,
+    "ethyl hexanoate": 0.4499208384364659,
+    "ethyl octanoate": 0.359954069209403,
+    "linalool": 0.07161504050347256,
+    "2-phenylethyl acetate": 0.19189375489841842,
+    "2-phenylethanol": 0.06507279669175559
+   },
+   "5": {
+    "drop": 5.653240669678127,
+    "ethyl acetate": 0.8483188188385444,
+    "isoamyl acetate": 0.8168184872306916,
+    "isoamyl alcohol": 0.2978485559586094,
+    "ethyl hexanoate": 0.8358486215456065,
+    "ethyl octanoate": 0.7242364317114135,
+    "linalool": 0.1895089555589924,
+    "2-phenylethyl acetate": 0.47849455749392344,
+    "2-phenylethanol": 0.18302520120259824
+   }
+  }
+ }
+}

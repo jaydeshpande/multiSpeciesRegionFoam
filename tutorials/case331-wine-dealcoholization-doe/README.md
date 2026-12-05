@@ -45,6 +45,22 @@ polypropylene hollow-fibre contactor. It uses the `speciesPartitionFluid` unit c
 - **Best point (DL07:** lumen, τ 5 s, R 2, 30 °C, φ 0.55, loop at 2 %**):** 90 % esters and 10.5 m²·h/hL. Membrane and pumping cost $0.18/hL; the estimated regeneration heat is about $1.1/hL.
 - **Argon in place of air** in the pores changes the membrane D_eff by 0.9 %, which has no effect on transfer.
 
+## Cross-check against published experiments (`./Alllit`)
+
+`process_model/lit_val.py` simulates the published modules with their own geometry, flows and temperatures.
+
+| Dataset | Check | Result |
+|---|---|---|
+| Diban 2008 (Liqui-Cel 2.5×8) | partition coefficients (PRV, 25 °C) | esters ×0.9–1.7 of measured; ethanol exact; linalool ×3–10 too volatile; 2-phenylethanol ×0.1–0.2 |
+| Diban 2008 | shortfall vs. ideal contact, fitted to ethanol alone (shell film ×0.054) | aroma loss under-predicted 2–3× (10–16 % vs. 24–58 %) |
+| Diban 2008 | two factors (membrane ×2.6, shell film ×0.69) fitted to Exp. 3–4 | aroma losses MAE 7–9 points; Exp. 5 ethanol 5.4 vs. 5.0 % v/v |
+| Diban 2013 (4×28, 19.3 m², real wine) | prediction with the Diban 2008 factors | aroma losses within 0–13 points; ethanol under-predicted at 15 °C |
+| Liguori 2013 (0.5×1) | ethanol flux at 20 °C | 0.93–1.13× measured (laminar strip) |
+| Liguori 2013, Varavuth 2009 | temperature effect | model over-predicts (×2.1 vs. ×1.1–1.3 for 20→35 °C) |
+| Corona 2019 (1.7×5.5) | aroma losses vs. closed-strip equilibrium bound | measured 58–94 % exceed the 19–27 % bound: sorption or tank losses |
+
+With the literature-validated module factors (`lit_run10.py`), the aroma-locked loop at a 3 % set-point with leak 0.05 keeps 89 % of esters (92 % pre-loaded), against 58 % for a water tank. Wine side matters ≤ 1 point.
+
 ## Limitations
 
 - η is extrapolated above Re_s 1.6. Halving it raises the cost at DL07 by 29 % but does not change the design ranking.
