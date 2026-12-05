@@ -76,28 +76,36 @@ void Foam::solvers::compressibleSpeciesFluid::thermophysicalPredictor()
 
     // 4. Species equation:
     //    ∂C/∂t + ∇·(U·C) = ∇·(D(T)·∇C) − ∂Ct/∂t + S_vol
-    volScalarField& C = species_.C();
 
-    fvScalarMatrix CEqn
-    (
-        fvm::ddt(C)
-      + fvm::div(phiU, C)
-      - fvm::laplacian(species_.D(), C)
-     ==
-      - species_.trap().sink()
-    );
+    for (label speciesi = 0; speciesi < species_.size(); speciesi++)
+    {
+        speciesModel& sp = species_[speciesi];
+        volScalarField& C = sp.C();
 
-    CEqn.source() +=
-        static_cast<const scalarField&>(mesh_.V())
-        * species_.source().value();
+        fvScalarMatrix CEqn
+        (
+            fvm::ddt(C)
+          + fvm::div(phiU, C)
+          - fvm::laplacian(sp.D(), C)
+         ==
+          - sp.trap().sink()
+        );
 
-    CEqn.relax();
-    fvConstraints().constrain(CEqn);
-    CEqn.solve();
-    fvConstraints().constrain(C);
+        CEqn.source() +=
+            static_cast<const scalarField&>(mesh_.V())
+            * sp.source().value();
+
+        CEqn.relax();
+        fvConstraints().constrain(CEqn);
+        CEqn.solve();
+        fvConstraints().constrain(C);
+    }
 
     // 5. Update trapped concentration with the new C and current T.
-    species_.trap().update(C, thermo_.T());
+    for (label speciesi = 0; speciesi < species_.size(); speciesi++)
+    {
+        species_[speciesi].trap().update(species_[speciesi].C(), thermo_.T());
+    }
 }
 
 

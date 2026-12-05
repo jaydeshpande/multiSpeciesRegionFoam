@@ -5,5 +5,6 @@ trappingModel/noTrapping/noTrapping.C
 trappingModel/McNabbFoster/McNabbFoster.C
 
 speciesModel/speciesModel.C
+multiSpeciesModel/multiSpeciesModel.C
 
 LIB = $(FOAM_USER_LIBBIN)/libspeciesTransport

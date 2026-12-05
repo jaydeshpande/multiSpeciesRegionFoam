@@ -45,7 +45,7 @@ SourceFiles
 #define speciesSolid_H
 
 #include "solid.H"
-#include "speciesModel.H"
+#include "multiSpeciesModel.H"
 
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
@@ -65,7 +65,7 @@ class speciesSolid
     // Species transport
 
         //- Container for the concentration field, diffusivity, and trapping
-        speciesModel species_;
+        multiSpeciesModel species_;
 
 
 public:

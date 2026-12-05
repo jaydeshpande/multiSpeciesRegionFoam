@@ -4,29 +4,22 @@
 \*---------------------------------------------------------------------------*/
 
 #include "speciesModel.H"
+#include "IStringStream.H"
 
 // * * * * * * * * * * * * * * * Constructors * * * * * * * * * * * * * * * //
 
 Foam::speciesModel::speciesModel
 (
     const fvMesh& mesh,
-    const volScalarField& T
+    const volScalarField& T,
+    const word& name,
+    const dictionary& dict
 )
 :
     mesh_(mesh),
     T_(T),
-    properties_
-    (
-        IOobject
-        (
-            "speciesProperties",
-            mesh.time().constant(),
-            mesh,
-            IOobject::MUST_READ,
-            IOobject::NO_WRITE
-        )
-    ),
-    name_(properties_.lookup("species")),
+    properties_(dict),
+    name_(name),
     C_
     (
         IOobject
@@ -69,7 +62,9 @@ Foam::speciesModel::speciesModel
         trappingModel::New
         (
             mesh,
-            properties_.subDict("trappingModel"),
+            properties_.found("trappingModel")
+          ? properties_.subDict("trappingModel")
+          : dictionary(IStringStream("type noTrapping;")()),
             name_
         )
     ),
