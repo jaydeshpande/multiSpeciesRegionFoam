@@ -1,0 +1,11 @@
+#!/bin/bash
+# Study C3 (resolved shell of the MiniModule 1x5.5, all 2,300 fibres), study C4 (aroma lock in a
+# maldistributed shell) and literature study 5 (water back-flux). Needs python3 with numpy, scipy
+# and triangle (pip install triangle). The five bundle configurations take ~40 min on 2 cores.
+# Writes results/shellfe_verify.json, c3_<config>.json, c3_analysis.json, c4_lock.json, lit_water.json.
+cd "${0%/*}/process_model" || exit 1
+python3 shellfe_verify.py | tee ../log.shellfe_verify
+for cfg in happel hex random0 random1 random0_fine; do python3 c3_run.py $cfg ../results | tee ../log.c3_$cfg; done
+python3 c3_analysis.py ../results | tee ../log.c3_analysis
+python3 c4_lock.py | tee ../log.c4_lock
+python3 lit_water.py | tee ../log.lit_water

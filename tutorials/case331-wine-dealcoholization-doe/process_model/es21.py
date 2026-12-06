@@ -134,6 +134,7 @@ def per_pass(d, comp, abv_w, abv_s, eta_s, mm, phi_w=1.0, beta=1.0):
 
 def batch(d, t_end_min, eta_s, mm, phi_w=1.0, comps=(), abv0=14.5, dt=5.0, res=0.02, beta=1.0):
     """Two well-mixed recirculated tanks, counter-current module, constant volumes.
+    eta_s may be a dict {compound: shell-film efficiency} (e.g. from the resolved-bundle study, shellfe.py).
     Returns arrays t (min), feed and strip ethanol (% v/v), and aroma fractions left in the wine."""
     Vw, Vs, Qw, Qs = d["V_w"], d["V_s"], d["Q_w"], d["Q_s"]
     cw, cs = abv0, 0.0
@@ -144,7 +145,8 @@ def batch(d, t_end_min, eta_s, mm, phi_w=1.0, comps=(), abv0=14.5, dt=5.0, res=0
     for i in range(n):
         key = (round(cw / res) * res, round(cs / res) * res)
         if key not in cache:
-            cache[key] = {c: per_pass(d, c, key[0], key[1], eta_s, mm, phi_w, beta) for c in ("ethanol",) + tuple(comps)}
+            cache[key] = {c: per_pass(d, c, key[0], key[1], eta_s[c] if isinstance(eta_s, dict) else eta_s, mm, phi_w, beta)
+                          for c in ("ethanol",) + tuple(comps)}
         P = cache[key]
         a, b, c_, d_ = P["ethanol"]
         wo, so = a * cw + b * cs, c_ * cw + d_ * cs
